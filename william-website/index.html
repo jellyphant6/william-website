@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark's Bachelor Party - Sentosa 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e63946 0%, #f77f00 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #495057;
+            border: none;
+            background: none;
+            font-size: 1em;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            background: white;
+            color: #e63946;
+            border-bottom: 3px solid #e63946;
+        }
+
+        .content {
+            padding: 40px 20px;
+            min-height: 500px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Photo Album Styles */
+        .carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 500px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: #6c757d;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            color: #e63946;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-button:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-button.prev {
+            left: 20px;
+        }
+
+        .carousel-button.next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #e63946;
+            transform: scale(1.2);
+        }
+
+        /* Itinerary Styles */
+        .itinerary {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .itinerary-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .itinerary-header h2 {
+            color: #e63946;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .itinerary-header .date {
+            font-size: 1.2em;
+            color: #6c757d;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #e63946 0%, #f77f00 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #e63946;
+        }
+
+        .timeline-time {
+            font-weight: 700;
+            color: #e63946;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 5px;
+        }
+
+        .timeline-description {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        /* Messages Styles */
+        .messages-section {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .message-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-form h3 {
+            color: #e63946;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e63946;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #e63946 0%, #f77f00 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+        }
+
+        .messages-list {
+            margin-top: 40px;
+        }
+
+        .messages-list h3 {
+            color: #e63946;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .message-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .message-text {
+            color: #212529;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .message-from {
+            color: #6c757d;
+            font-style: italic;
+            font-size: 0.9em;
+            text-align: right;
+        }
+
+        .no-messages {
+            text-align: center;
+            color: #6c757d;
+            padding: 40px;
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .tab {
+                padding: 15px 10px;
+                font-size: 0.9em;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .carousel-item {
+                height: 300px;
+            }
+
+            .carousel-button {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+            }
+
+            .timeline {
+                padding-left: 40px;
+            }
+
+            .timeline-item::before {
+                left: -34px;
+            }
+
+            .message-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mark's Bachelor Party</h1>
+            <p>Sentosa Adventure | December 13, 2025</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="openTab(event, 'photos')">Photo Album</button>
+            <button class="tab" onclick="openTab(event, 'itinerary')">Itinerary</button>
+            <button class="tab" onclick="openTab(event, 'messages')">Messages for Mark</button>
+        </div>
+
+        <div class="content">
+            <!-- Photo Album Tab -->
+            <div id="photos" class="tab-content active">
+                <div class="carousel">
+                    <div class="carousel-inner" id="carouselInner">
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&h=500&fit=crop" alt="Memories 1">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&h=500&fit=crop" alt="Memories 2">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&h=500&fit=crop" alt="Memories 3">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&h=500&fit=crop" alt="Memories 4">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&h=500&fit=crop" alt="Memories 5">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=800&h=500&fit=crop" alt="Memories 6">
+                        </div>
+                    </div>
+                    <button class="carousel-button prev" onclick="moveCarousel(-1)">‹</button>
+                    <button class="carousel-button next" onclick="moveCarousel(1)">›</button>
+                </div>
+                <div class="carousel-indicators" id="indicators"></div>
+            </div>
+
+            <!-- Itinerary Tab -->
+            <div id="itinerary" class="tab-content">
+                <div class="itinerary">
+                    <div class="itinerary-header">
+                        <h2>Our Day at Sentosa</h2>
+                        <p class="date">Friday, December 13, 2025</p>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">11:00 AM</div>
+                            <div class="timeline-title">Beach Club</div>
+                            <div class="timeline-description">Start the day at Sentosa's premier beach club. Relax, enjoy the sun, and kick off the celebrations!</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">12:30 PM</div>
+                            <div class="timeline-title">Lunch</div>
+                            <div class="timeline-description">Delicious lunch to fuel up for the afternoon adventures.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">2:00 PM</div>
+                            <div class="timeline-title">Beach Activities</div>
+                            <div class="timeline-description">Beach volleyball, swimming, or just lounging by the water.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">4:00 PM</div>
+                            <div class="timeline-title">Sentosa Exploration</div>
+                            <div class="timeline-description">Explore the island - photos at iconic spots, maybe hit some attractions.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">6:00 PM</div>
+                            <div class="timeline-title">Dinner Break</div>
+                            <div class="timeline-description">Enjoy a great dinner before the evening festivities.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">8:00 PM</div>
+                            <div class="timeline-title">Karaoke Night</div>
+                            <div class="timeline-description">End the night with epic karaoke! Sing your hearts out and celebrate Mark!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="messages" class="tab-content">
+                <div class="messages-section">
+                    <div class="message-form">
+                        <h3>Leave a Message for Mark</h3>
+                        <form onsubmit="submitMessage(event)">
+                            <div class="form-group">
+                                <label for="messageText">Your Message *</label>
+                                <textarea id="messageText" required placeholder="Share your wishes, memories, or advice for Mark..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="messageFrom">From (Optional)</label>
+                                <input type="text" id="messageFrom" placeholder="Your name">
+                            </div>
+                            <button type="submit" class="submit-btn">Submit Message</button>
+                        </form>
+                    </div>
+
+                    <div class="messages-list">
+                        <h3>Messages from Friends</h3>
+                        <div id="messagesList">
+                            <div class="no-messages">No messages yet. Be the first to leave one!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Switching
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Carousel Functionality
+        let currentSlide = 0;
+        const totalSlides = 6;
+
+        function initCarousel() {
+            const indicatorsContainer = document.getElementById('indicators');
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = 'indicator' + (i === 0 ? ' active' : '');
+                indicator.onclick = () => goToSlide(i);
+                indicatorsContainer.appendChild(indicator);
+            }
+        }
+
+        function updateCarousel() {
+            const inner = document.getElementById('carouselInner');
+            inner.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            const indicators = document.querySelectorAll('.indicator');
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function moveCarousel(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Messages Functionality
+        let messages = JSON.parse(localStorage.getItem('markMessages')) || [];
+
+        function displayMessages() {
+            const messagesList = document.getElementById('messagesList');
+
+            if (messages.length === 0) {
+                messagesList.innerHTML = '<div class="no-messages">No messages yet. Be the first to leave one!</div>';
+                return;
+            }
+
+            messagesList.innerHTML = messages.map(msg => `
+                <div class="message-card">
+                    <div class="message-text">${escapeHtml(msg.text)}</div>
+                    <div class="message-from">${msg.from ? '- ' + escapeHtml(msg.from) : '- Anonymous'}</div>
+                </div>
+            `).join('');
+        }
+
+        function submitMessage(event) {
+            event.preventDefault();
+
+            const text = document.getElementById('messageText').value;
+            const from = document.getElementById('messageFrom').value;
+
+            messages.push({
+                text: text,
+                from: from,
+                timestamp: new Date().toISOString()
+            });
+
+            localStorage.setItem('markMessages', JSON.stringify(messages));
+
+            document.getElementById('messageText').value = '';
+            document.getElementById('messageFrom').value = '';
+
+            displayMessages();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initCarousel();
+            displayMessages();
+        });
+    </script>
+</body>
+</html>
